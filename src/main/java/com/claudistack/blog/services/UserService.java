@@ -3,12 +3,10 @@ package com.claudistack.blog.services;
 import com.claudistack.blog.dtos.user.CreateProfile;
 import com.claudistack.blog.dtos.user.CreateUserRequest;
 import com.claudistack.blog.dtos.user.UserDto;
-import com.claudistack.blog.entities.Category;
 import com.claudistack.blog.entities.Profile;
 import com.claudistack.blog.entities.User;
 import com.claudistack.blog.mappers.UserMapper;
 import com.claudistack.blog.repositories.UserRepository;
-import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -24,9 +22,7 @@ public class UserService {
     public List<UserDto> findAllUsers() {
         List<UserDto> users = new ArrayList<>();
        userRepository.findAll()
-               .forEach(u -> {
-                    users.add(userMapper.toUserDto(u));
-               });
+               .forEach(u -> users.add(userMapper.toUserDto(u)));
        return users;
     }
     public UserDto findUserById(Long id) {
