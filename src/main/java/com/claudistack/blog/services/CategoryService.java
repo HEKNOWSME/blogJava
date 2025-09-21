@@ -4,8 +4,6 @@ import com.claudistack.blog.entities.Category;
 import com.claudistack.blog.repositories.CategoryRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 @AllArgsConstructor
