@@ -21,7 +21,7 @@ public class Profile {
     @Column(name = "phone")
     private String phone;
     @MapsId
-    @OneToOne()
+    @OneToOne(cascade = CascadeType.REMOVE)
     @JoinColumn(name = "user_id")
     @ToString.Exclude
     private User user;

@@ -2,6 +2,7 @@ package com.claudistack.blog.controllers;
 
 import com.claudistack.blog.dtos.user.CreateProfile;
 import com.claudistack.blog.dtos.user.CreateUserRequest;
+import com.claudistack.blog.dtos.user.UpdateUser;
 import com.claudistack.blog.dtos.user.UserDto;
 import com.claudistack.blog.services.UserService;
 import jakarta.validation.Valid;
@@ -34,9 +35,20 @@ public class UserController {
         var user = userService.createUser(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(user);
     }
-    @PostMapping("/{id}/profile")
-    public ResponseEntity<UserDto> createProfile(@PathVariable Long id, @RequestBody CreateProfile request) {
+    @PatchMapping("/{id}/profile")
+    public ResponseEntity<UserDto> createProfile(@PathVariable Long id, @Valid @RequestBody CreateProfile request) {
         var user = userService.createUserProfile(id, request);
         return ResponseEntity.status(HttpStatus.CREATED).body(user);
+    }
+    @PutMapping("{id}")
+    public ResponseEntity<UserDto>  updateUser(@PathVariable Long id, @Valid @RequestBody UpdateUser request) {
+        var userDto = userService.updateUser(id, request);
+        return new ResponseEntity<>(userDto, HttpStatus.OK);
+
+    }
+    @DeleteMapping("{id}")
+    public ResponseEntity<UserDto> deleteUser(@PathVariable Long id) {
+        userService.deleteUser(id);
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }

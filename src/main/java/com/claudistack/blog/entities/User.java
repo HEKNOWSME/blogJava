@@ -25,11 +25,11 @@ public class User {
     @Column(name = "password")
     private String password;
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", cascade = CascadeType.REMOVE)
     @ToString.Exclude
     private Set<Post> posts = new LinkedHashSet<>();
 
-    @OneToOne(mappedBy = "user", cascade = CascadeType.MERGE)
+    @OneToOne(mappedBy = "user", cascade = {CascadeType.REMOVE,  CascadeType.PERSIST})
     @ToString.Exclude
     private Profile profile;
 
